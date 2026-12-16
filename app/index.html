@@ -7,10 +7,16 @@
     <title>app</title>
   </head>
   <body>
-    <form action="" method="get" class="music_input">
   <div class="music_input">
-    <label for="name">Enter a Song </label>
-    <input type="text" name="name" id="name" required />
+      <form id = "getname" action="">
+        <label for="song">Input Song Name</label>
+        <input type="text" name="song" id="song"/>
+        <input type="file" name="songf" id="songf"/>
+        <button type="submit">Submit</button>
+      </form>
+  </div>
+  <div id = "songs">
+    
   </div>
     <script type="module" src="/src/main.js"></script>
   </body>
