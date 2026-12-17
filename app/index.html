@@ -7,17 +7,20 @@
     <title>app</title>
   </head>
   <body>
-  <div class="music_input">
-      <form id = "getname" action="">
+    <div class="music_input">
+      <form id="getsong" action="">
         <label for="song">Input Song Name</label>
-        <input type="text" name="song" id="song"/>
-        <input type="file" name="songf" id="songf"/>
+        <input type="text" name="song" id="song" />
+        <input type="file" name="songf" id="songf" />
         <button type="submit">Submit</button>
       </form>
-  </div>
-  <div id = "songs">
-    
-  </div>
+    </div>
+    <div id="songs">
+      <p id="stitle"></p>
+      <audio id="ss" controls src=""></audio>
+      <button id="switch">Next</button>
+      <button id="like">Like</button>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

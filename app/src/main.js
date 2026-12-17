@@ -1,19 +1,30 @@
 import "./style.css";
-import heroImg from "./assets/hero.png";
-import javascriptLogo from "./assets/javascript.svg";
-import viteLogo from "./assets/vite.svg";
-
-const x = document.getElementById("song");
-const y = document.getElementById("getname");
-const z = document.getElementById("songf");
-const list = {};
-y.addEventListener("submit", function (event) {
+let val = 0;
+const title = document.getElementById("song");
+const form = document.getElementById("getsong");
+const file = document.getElementById("songf");
+const song = document.getElementById("ss");
+const nxt = document.getElementById("switch");
+const titlel = document.getElementById("stitle");
+const like = document.getElementById("like");
+const list = [];
+form.addEventListener("submit", function (event) {
   event.preventDefault();
-  const zu = z.files[0];
+  const zu = file.files[0];
   let help = URL.createObjectURL(zu);
-  list[x.value] = help;
-  document.getElementById("songs").insertAdjacentHTML("beforeend", `
-  <p>${x.value}</p>
-    <audio controls src=${help}></audio>`);
-  x.value = ""
+  list.push({ name: title.value, url: help, liked: false });
+  song.src = help;
+  song.load();
+  titlel.innerHTML = `${title.value}`;
+  val = list.length - 1;
+  title.value = "";
+});
+nxt.addEventListener("click", function () {
+  val = (val + 1) % list.length;
+  song.src = list[val].url;
+  song.load();
+  titlel.innerHTML = `${list[val].name}`;
+});
+like.addEventListener("click", function () {
+  list[val].liked = true;
 });
