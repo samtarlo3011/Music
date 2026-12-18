@@ -1,4 +1,6 @@
 import "./style.css";
+import "@fortawesome/fontawesome-free/css/all.min.css";
+
 let val = 0;
 const title = document.getElementById("song");
 const form = document.getElementById("getsong");
@@ -17,6 +19,8 @@ form.addEventListener("submit", function (event) {
   song.load();
   titlel.innerHTML = `${title.value}`;
   val = list.length - 1;
+  like.style.display = "flex";
+  //like.innerHTML = "like"
   title.value = "";
 });
 nxt.addEventListener("click", function () {
@@ -24,7 +28,19 @@ nxt.addEventListener("click", function () {
   song.src = list[val].url;
   song.load();
   titlel.innerHTML = `${list[val].name}`;
+  if (list[val].liked === false) {
+    //  like.innerHTML = "like";
+  } else {
+    //  like.innerHTML = "unlike";
+  }
 });
 like.addEventListener("click", function () {
-  list[val].liked = true;
+  if (list[val].liked === false) {
+    list[val].liked = true;
+    //  like.innerHTML = "unlike";
+  } else {
+    list[val].liked = false;
+    //  like.innerHTML = "like";
+  }
+  console.log(list[val].liked);
 });
